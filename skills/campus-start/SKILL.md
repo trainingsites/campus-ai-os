@@ -6,7 +6,7 @@ description: >
   built to match; niche framing from the active pack. Use when
   the owner says "/campus-start", "set up my campus", "found my campus", or
   when no campus exists.
-version: 5.3.8
+version: 5.3.9
 department: kernel
 ---
 

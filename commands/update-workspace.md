@@ -1,7 +1,7 @@
 ---
-description: "Check workspace for available updates"
+description: "Upgrade this campus to the installed plugin version"
 ---
 
-Check your workspace for available system updates, new skills, and configuration improvements. Your team compares your current setup against the latest version and walks you through any updates — preserving all your personal data, brand files, and custom configurations.
+Compare this campus with the Campus AI OS plugin installed now, and upgrade the campus when it is older. This checks the campus folder, not whether a newer plugin exists. The version is read from the installed plugin's own files, the changes are shown before anything is written, and your personal data, brand files and custom configurations are kept.
 
 $ARGUMENTS

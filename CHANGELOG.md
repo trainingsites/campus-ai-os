@@ -4,6 +4,30 @@ All notable changes to the Campus AI OS kernel. Format follows Keep a Changelog;
 
 ## [Unreleased]
 
+## [5.3.9] - 2026-11-24
+
+The first real update to 5.3.8 on Windows, and an owner who wanted to move a campus from one edition to another.
+
+### Added
+
+- **Edition switch.** An owner who installs another edition can now move the campus to it by asking: "switch my campus to the coach edition". The update shows every department name before and after, says what else changes and what does not, and carries on only when the owner types SWITCH. `tools/edition_switch.py` does the work: department names are re-derived, the edition record changes, the new edition's default job cards are added when the campus has none, and a plain record is written under `dean/archive/edition-switch/`. No folder is renamed and no wiki page is moved. Skills the new edition does not ship are kept by name and no longer counted as staff. "Undo the last update" reverses it. Which switches exist is declared by each edition (`edition_switch_from` in its pack); any other switch is refused.
+- **Campus calendar and business rhythm in the context list.** `business-rhythm.md` and the Email Desk team's `calendar.json` are named in `templates/context-files.md`, so a campus that uses them keeps the rows through an update.
+- **"Stops for you" on a job card.** The chief of staff stops a job where the card's own "Stops for you" line says. A card without the line still stops before anything is sent, posted, booked, paid or deleted.
+
+### Fixed
+
+- **"Up to date" could be said without reading the plugin.** An assistant that could not find the installed plugin took the version from a note in the owner's memory file, compared the campus with its own copy of the core files, and reported that nothing was owed. The version is now read from the installed plugin's own file in the same run, the reply names the path, and when that file cannot be opened the update stops with nothing written. `PLATFORM.md` says where an installed plugin lives, the Windows desktop app included, and what is never the installed plugin.
+- **The slash command read as a plugin check.** `/update-workspace` now says it compares this campus with the installed plugin and upgrades the campus.
+- **A run that did not upgrade was logged as completed.** The work diary line says what happened: upgraded, up to date, stopped, switched or undone.
+- **The different-edition message was a dead end** for an owner who meant to switch. It now adds the one sentence to say, when the installed edition accepts a switch from the campus's edition.
+- **Older campuses kept the old work diary line.** The update offers the `seat` field as a previewed insert when the entry file describes the line without it.
+- **A second app's own rules file.** When an existing `AGENTS.md` or `GEMINI.md` already says where that app works and logs, the update leaves it alone and says which rule is in force.
+- **Skills listed in two departments** are named during the update (`LISTED TWICE`), not left for the next health check.
+
+### Changed
+
+- **The guides inside the zip lead with the zip.** `QUICKSTART.md` and `README.md` no longer send a buyer to the GitHub marketplace route, which installs the public kernel and not the edition they downloaded. ".plugin file" is now "the zip you downloaded". One update section replaces two that disagreed. Help points to the TrainingSites community. `SECURITY.md` no longer says an install file is published on GitHub.
+
 ## [5.3.8] - 2026-11-23
 
 5.3.7 was packaged but never released.

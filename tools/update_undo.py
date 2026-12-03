@@ -199,7 +199,7 @@ def cmd_snapshot(root):
     rec = {"tool": "update_undo", "format": 2, "taken": stamp, "files": {}, "dirs": {}, "owner_files": {},
            "links": [], "kit": None, "sealed": None, "undone": None}
     try:
-        ws = json.load(open(os.path.join(root, "workspace.json"), encoding="utf-8"))
+        ws = json.load(open(os.path.join(root, "workspace.json"), encoding="utf-8-sig"))  # Notepad writes a byte-order mark
         rec["version_before"], rec["pack_before"] = ws.get("version"), ws.get("pack")
     except (OSError, ValueError, AttributeError):
         rec["version_before"] = rec["pack_before"] = None

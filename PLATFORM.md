@@ -46,6 +46,8 @@ installed plugin directory and taking the **first that exists**:
 | 3 | `plugin.json` | bare / unknown host |
 | 4 | `.agents/plugins/marketplace.json` | Codex marketplace record |
 
+**Where "the installed plugin directory" is (5.3.9).** It is the folder the running skill was loaded from, two levels above that skill's own folder; it is often nowhere near the campus. On Windows the Claude desktop app keeps installed plugins under `%LOCALAPPDATA%\Claude-Data\`, in folders with random names (seen in the field, 2026-11-24; one machine, so match on the manifest, not on the path shape). Identify the plugin by the manifest's `name`, never by a folder name. A cache can hold more than one version: the installed one is the one the running skill was loaded from, and when that cannot be told, the skill stops and lists each path with its version. These are NOT the installed plugin: the campus's kit at `.campus-os/kernel/` (a copy from the last update), a zip unpacked into a temp or scratch folder, a download folder, and any version written in a memory note. A skill that cannot open the manifest stops and says so; it never substitutes one of these.
+
 **Codex constraint (verified):** *"Only `plugin.json` belongs in `.codex-plugin/`."* Never put
 anything else in that directory.
 

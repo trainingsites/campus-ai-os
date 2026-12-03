@@ -1,7 +1,7 @@
 {
   "pack": "education",
   "label": "Education",
-  "version": "5.3.8",
+  "version": "5.3.9",
   "identity": {
     "business_noun": "education business",
     "owner_line": "The owner is an educator who wears many hats: teacher, trainer, consultant, creator, community host.",
@@ -284,6 +284,22 @@
     "dept_dir and state_file assume the 'departments' filing structure because that is the founding default. A clients or projects campus has NO department folders and still has all four managers - the staff org is independent of how finished work is filed. campus-start resolves the real paths and writes them literally into the local manager.json.",
     "Consumers ENUMERATE the managers that exist and read each contract. Never hardcode these four ids, never assume dept_dir == id + '/', and never derive state_file - it is a literal declared path. Deriving it would have broken the first campus this ran on, whose folders are named '{dept}-manager/'.",
     "The shape enum is CLOSED: calendar | pipeline | roster | hybrid. Shapes describe HOW STATE MOVES, not what business the pack serves. A consulting pack can declare desks called Studio and Bench and reuse these four shapes unchanged. A fifth shape is a kernel change and a version bump."
+  ],
+  "edition_switch_from": {
+    "coach": {
+      "label": "Professional Coach",
+      "managers": {
+        "education": "Sessions & Programs",
+        "community": "Client Care",
+        "marketing": "Content & Visibility",
+        "sales": "New Clients",
+        "lead-generation": "Referrals & Outreach",
+        "operations": "Practice Admin"
+      }
+    }
+  },
+  "_edition_switch_notes": [
+    "5.3.9. The editions a campus may be switched FROM into this one, each with its label and department names (the installed plugin may not ship that edition's pack, so its names are carried here). tools/edition_switch.py reads this; an edition listed nowhere is refused. A test keeps these names equal to the other pack's own."
   ],
   "wiki_taxonomy": [
     {

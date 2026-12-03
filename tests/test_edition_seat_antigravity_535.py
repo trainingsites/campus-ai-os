@@ -483,7 +483,7 @@ class UpdateSafety538(unittest.TestCase):
     def test_quickstart_covers_prompts_and_updating(self):
         q = read("QUICKSTART.md")
         for phrase in ("Claude Code will ask before it runs a command", "## Updating a campus you already use",
-                       "undo the last update", "a different edition belongs in a new empty folder"):
+                       "undo the last update", "switch my campus to the coach edition", "type SWITCH"):
             self.assertIn(phrase, q, phrase)
 
 if __name__ == "__main__":

@@ -238,7 +238,7 @@ def derivable_names(teams):
     return out
 
 
-def merge_owner_additions(fresh, existing, teams):
+def merge_owner_additions(fresh, existing, teams, switching=False):
     """Preserve owner-added employees while regenerating the derived list.
 
     THE MERGE POLICY (v5.1.1, amended v5.1.4):
@@ -282,7 +282,19 @@ def merge_owner_additions(fresh, existing, teams):
             # One-time reclassification + preservation of prior additions.
             prior_added = set(cur.get("employees_added") or [])
             reclassified = {n for n in (cur.get("employees") or []) if n not in derived}
-            added = prior_added | reclassified
+            # 5.3.9 edition switch: `employees[]` held the OLD edition's shipped skills. The ones
+            # the new edition does not ship are not owner additions and are not staff any more.
+            # They are kept by name under `employees_not_shipped` (never deleted, never counted),
+            # and leave that list again when a later edition ships them.
+            every_derived = set().union(*[set(x.get("employees") or []) for x in fresh if x["type"] == "department"])
+            parked = set(cur.get("employees_not_shipped") or [])
+            if switching:
+                parked |= reclassified
+                reclassified = set()
+            parked -= every_derived
+            if parked:
+                e["employees_not_shipped"] = sorted(parked)
+            added = (prior_added | reclassified) - parked
             now_derivable = added & derivable_anywhere
             if now_derivable:
                 dropped[e["team"]] = sorted(now_derivable)
@@ -363,7 +375,7 @@ def parse_args(argv):
     """5.3.8: every write needs an explicit mode. Before this, a bare run or `--help` fell through
     to the packaging default and rewrote the plugin's own templates/registry.json (field report
     2026-11-23: an assistant asked for the options during an update and the template was rewritten)."""
-    opts = {"check": False, "campus": None, "pack": None, "confirm-rename": None}
+    opts = {"check": False, "campus": None, "pack": None, "confirm-rename": None, "confirm-switch": None, "switch-snapshot": None}
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -371,7 +383,7 @@ def parse_args(argv):
             print(USAGE); sys.exit(0)
         if a == "--check":
             opts["check"] = True
-        elif a in ("--campus", "--pack", "--confirm-rename"):
+        elif a in ("--campus", "--pack", "--confirm-rename", "--confirm-switch", "--switch-snapshot"):
             if i + 1 >= len(argv) or argv[i + 1].startswith("-") or not argv[i + 1].strip():
                 print("REFUSED: %s needs a value (a path that starts with '-' is written ./-name); "
                       "nothing written.\n\n%s" % (a, USAGE)); sys.exit(2)
@@ -385,14 +397,42 @@ def parse_args(argv):
     return opts
 
 
+def switch_allowed(campus, opts):
+    """5.3.9. `--confirm-switch SWITCH --switch-snapshot NAME` is the edition switch, and it is
+    run by tools/edition_switch.py only (not in the usage text on purpose). It counts only when
+    NAME is this campus's newest undo snapshot, still open and not sealed: a switch never writes
+    without a way back, and this tool is what rewrites the department names."""
+    if not campus or opts["confirm-switch"] != "SWITCH" or not opts["switch-snapshot"]:
+        return False
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:  # -I leaves the script's own folder off the path
+            sys.path.insert(0, here)
+        import update_undo as uu
+        good, _bad = uu.open_snapshots(campus)
+        names = uu.snapshot_names(campus)
+        rec = uu.read_record(campus, opts["switch-snapshot"])
+    except Exception:
+        return False
+    return bool(rec and not rec.get("sealed") and names and names[-1] == opts["switch-snapshot"]
+                and opts["switch-snapshot"] in good)
+
+
 def main():
     opts = parse_args(sys.argv[1:])
     check = opts["check"]
     campus = opts["campus"]
+    if campus:
+        campus = os.path.abspath(campus)
+    may_switch = switch_allowed(campus, opts)
     REG = registry_path(campus)
     if not os.path.isfile(REG):
         print("no registry at", REG); sys.exit(1)
-    reg = json.load(open(REG))
+    # utf-8-sig on read, utf-8 on write (5.3.9): the platform default on Windows is not UTF-8, and
+    # an owner's own department name with an accent was rewritten as mojibake on every run.
+    reg = json.load(open(REG, encoding="utf-8-sig"))
+    if not isinstance(reg, dict) or not isinstance(reg.get("teams", []), list):
+        print("REFUSED: %s is not a registry (an object with a `teams` list); nothing written." % REG); sys.exit(1)
     teams = reg.get("teams", [])
     # 5.2.10: the default is the ACTIVE pack (packs/active.json), not a literal.
     pack = "education"
@@ -408,12 +448,12 @@ def main():
     campus_pack = None
     if campus and not check:
         try:
-            campus_pack = json.load(open(os.path.join(campus, "workspace.json"), encoding="utf-8")).get("pack")
+            campus_pack = json.load(open(os.path.join(campus, "workspace.json"), encoding="utf-8-sig")).get("pack")
         except (OSError, ValueError, AttributeError):
             campus_pack = None
         if not isinstance(campus_pack, str):
             campus_pack = None
-        if campus_pack and campus_pack != pack:
+        if campus_pack and campus_pack != pack and not may_switch:
             print("REFUSED: this campus was founded with the '%s' edition and the pack being applied is '%s'; "
                   "nothing written. Run /update-workspace for the two ways forward." % (campus_pack, pack))
             sys.exit(3)
@@ -426,7 +466,8 @@ def main():
     # 5.3.8: a campus that records no edition and whose department names would change is being
     # switched to another edition (one renamed department is an owner's own rename; several are an
     # edition). The skill asks the owner to type RENAME; this is the same gate in code.
-    if campus and not check and not campus_pack:
+    switching = bool(campus and not check and may_switch)
+    if campus and not check and not campus_pack and not switching:
         was = {t.get("team"): t.get("label") for t in teams if t.get("type") == "department"}
         try:  # the same departments /update-workspace compares: the ones this pack names
             pack_doc = json.load(open(os.path.join(ROOT, "packs", pack, "pack.json"), encoding="utf-8"))
@@ -496,7 +537,7 @@ def main():
         print("  A name belongs to exactly one count. Re-file the registry entry to"
               " `department: kernel` to match what the skill ships as.")
 
-    fresh, dropped = merge_owner_additions(fresh, existing, teams)
+    fresh, dropped = merge_owner_additions(fresh, existing, teams, switching)
 
     # Replace ONLY the six entries this generator owns. An owner-registered
     # department (their own name, via campus-doctor 8a-i) is type:department too
@@ -507,8 +548,9 @@ def main():
     kernel = [t for t in preserved if t.get("type") == "kernel"]
     rest   = [t for t in preserved if t.get("type") != "kernel"]
     reg["teams"] = kernel + fresh + rest
-    json.dump(reg, open(REG, "w"), indent=2)
-    open(REG, "a").write("\n")
+    with open(REG, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(reg, f, indent=2)
+        f.write("\n")
     kept = [t.get("team") for t in rest
             if t.get("type") in ("department", "systems")]
     if kept:
@@ -518,6 +560,25 @@ def main():
         extra = e.get("employees_added") or e.get("systems_added")
         if extra:
             print("preserved {} owner-added on {}: {}".format(len(extra), e["team"], extra))
+    for e in fresh:
+        if e.get("employees_not_shipped"):
+            print("not shipped by this edition on {} (kept by name, not counted): {}".format(
+                e["team"], e["employees_not_shipped"]))
+    # 5.3.9: an owner's own department that lists a skill a kernel department also lists is
+    # counted twice by every reader. Say so during the update, not at the next health check.
+    kernel_listed = {}
+    for e in fresh:
+        if e["type"] == "department":
+            for n in e["employees"]:
+                kernel_listed[n] = e["label"]
+    for t in rest:
+        if t.get("type") == "department":
+            twice = sorted(n for n in (t.get("employees") or []) + (t.get("employees_added") or []) if n in kernel_listed)
+            if twice:
+                print("LISTED TWICE - your own department {!r} lists {} that {} also list{}: {}".format(
+                    t.get("label") or t.get("team"), "a skill" if len(twice) == 1 else "skills",
+                    "another department" if len(twice) == 1 else "other departments",
+                    "s" if len(twice) == 1 else "", twice))
     for team, names in sorted(dropped.items()):
         print("de-duplicated {} on {} - now derived from each team's own "
               "`department:` field, not stored twice: {}".format(

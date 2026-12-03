@@ -83,6 +83,7 @@ PLUGIN_ONLY = {
     "tools/gen_department_entries.py": "reads packs/ (the whole niche pack)",
     "tools/resolve-seat.py": "has its own campus copy, .campus-os/resolve-seat.py (5.2.4)",
     "tools/update_undo.py": "its snapshot runs before the kit is copied (5.3.8)",
+    "tools/edition_switch.py": "reads the plugin's packs and runs before the kit is copied (5.3.9)",
 }
 # Build and release tools; never run against an owner's campus.
 MAINTAINER_ONLY = (

@@ -12,15 +12,22 @@ def read(rel):
 
 
 class FieldReport530(unittest.TestCase):
-    def test_item1_install_docs_lead_with_claude_code_and_no_fixed_menu_path(self):
+    def test_item1_install_docs_lead_with_the_zip_and_no_fixed_menu_path(self):
+        # 5.3.9: the guides inside the zip lead with the zip the buyer downloaded. The GitHub
+        # marketplace route sent paying buyers to the public kernel, an older and different build.
         for rel in ('README.md', 'QUICKSTART.md'):
             text = read(rel)
-            self.assertIn('/plugin marketplace add trainingsites/campus-ai-os', text, rel)
+            self.assertNotIn('/plugin marketplace add trainingsites/campus-ai-os', text, rel)
+            self.assertNotIn('`.plugin` file', text, rel)
+            self.assertIn('zip', text, rel)
+            self.assertIn('https://trainingsites.io/members/', text, rel)
+            self.assertNotIn('/issues', text, rel)
             self.assertNotRegex(text, r'Settings\s*(->|,|→)\s*Plugins', rel)
 
     def test_item2_security_says_where_the_hash_record_lives(self):
         text = read('SECURITY.md')
-        self.assertIn('attached to each GitHub release', text)
+        self.assertIn('attached to the GitHub release with the same version number', text)
+        self.assertIn('no install file is published there', text)
         self.assertIn('certutil -hashfile', text)
 
     def test_item3_coach_pack_ships_and_passes_the_pack_gate(self):

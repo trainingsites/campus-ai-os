@@ -4,8 +4,9 @@ description: >
   Safely upgrade an existing Campus AI OS campus (any earlier version) to the
   installed version, keeping everything the owner wrote intact. Use when the
   owner says "/update-workspace", "upgrade my campus", "update my campus",
-  "undo the last update", or when an older campus is detected.
-version: 5.3.8
+  "undo the last update", "switch my campus to the coach edition", or when an
+  older campus is detected.
+version: 5.3.9
 department: kernel
 ---
 
@@ -14,7 +15,7 @@ department: kernel
 The prime directive: an upgrade can NEVER destroy anything the owner wrote.
 This skill only ADDS. It never rewrites, deletes, renames, or "refreshes" an
 existing file (exceptions: item 12e's kernel canons; department labels
-after the owner types RENAME, part b). If a step would break
+after the owner types RENAME, part b, or asks for an edition switch and types SWITCH). If a step would break
 that rule, stop and ask. Lookup files: this skill's `references/`
 (`baseline-items.md`, `additions.md`).
 
@@ -28,6 +29,10 @@ redirect as `ENTRY_FILE`. Never rename the owner's file.
 `version`. Every version written or said is `OS_VERSION`. **Never write a
 hardcoded version literal.**
 
+🔎 **Read it, never recall it.** `OS_VERSION` comes from the installed plugin's own manifest, opened in this run; say the full path of the file you read.
+Never take it from a memory note, a daily note, the work diary, a download folder or `.campus-os/kernel/` (that is the campus's own copy from the last update, not the plugin).
+If no plugin manifest can be opened: stop with zero writes, never say "up to date", and say so (`additions.md`, "Reading the plugin version").
+
 ## Step 0 - What's here
 
 ↩️ **"Undo the last update":** do only `additions.md` -> "Undo". Skip the
@@ -38,17 +43,19 @@ The campus root holds a `dean/` entry file (any of the four). Markers: `workspac
 file, `shared/` with content, `.campus-os/`. Route by comparing the campus
 marker to `OS_VERSION`:
 
+🔀 **"Switch my campus to the {edition} edition":** do `additions.md` -> "Edition switch" in place of the edition check below. Never offer a switch the owner did not ask for by name.
+
 🛑 **Edition check - first, before any route below and before item 18.** Only
 when a campus marker exists (a fresh folder goes straight to "No markers"). Compare the
 campus's `workspace.json` -> `pack` with the plugin's `packs/active.json` ->
 `active_pack` (`additions.md`, "v5.3.5 additions", part b). Different
 editions: stop, zero writes, say so in plain words. Never relabel an
-existing campus for another edition. An owner who answers "this edition"
+existing campus for another edition unless the owner asked for the switch by name (above). An owner who answers "this edition"
 when the names differ is asked once more, with the renames shown, before
 anything is written (part b, "Second confirm").
 
 - **No markers:** fresh folder; offer /campus-start, never build here.
-- **Marker == `OS_VERSION`:** "You're already up to date." Steps 1-3
+- **Marker == `OS_VERSION`:** "You're already up to date." - said only with the manifest path you read. Steps 1-3
   first when anything below will write, then run item 18
   (the kit check; a missing or damaged kit is re-copied) and the v5.3.5
   parts of item 17 (seat file, `pack`, job cards, each only when absent),
@@ -156,7 +163,7 @@ is valid, record it.
 
 wiki/, memory.md contents, outputs/, inputs/, daily/, department and manager
 folders, active-work/, library/, TASKS.md, archives, any owner-written
-section. Nothing is deleted or renamed (department labels: part b only).
+section. Nothing is deleted or renamed (department labels: part b and the edition switch only).
 
 ## Step 5 - Report; rules
 
@@ -164,7 +171,7 @@ Created, inserted where, safety copy location, staff line before/after,
 weight verdict, the one sentence that says how to undo this update
 (`additions.md`, "Undo"), one next step: /campus-doctor.
 Grade-8 words. Preview before write; explicit go before Step 3; running
-twice adds nothing twice.
+twice adds nothing twice. The work diary line for this run says what happened (`upgraded`, `up-to-date`, `stopped`, `switched`, `undone`); never `completed` for an upgrade that did not run.
 
 ## File anchoring (critical)
 

@@ -1,12 +1,12 @@
 {
   "dir": ".campus-os/kernel",
   "files": {
-    ".claude-plugin/plugin.json": "603cd539127c4665421f921f22ff430844e30798079b14f79853499fad932686",
-    ".codex-plugin/plugin.json": "058adebdcebaf3f0a9a6489d70d76e0fba46ae964974c46237ea88c8867f9704",
-    "contracts/campus.json": "56bbc6f5874b24fed6a6ae94e147b9ad8d6436a09dcea31f401c9515bd9864a8",
+    ".claude-plugin/plugin.json": "45c11f6f48edd415260d36ca3870b0fcc16f8a3d957c0682b7f68396cd62e31c",
+    ".codex-plugin/plugin.json": "ae303a5256b957db0f8720880491f7ea09edf7b630bd4373fd616919f573f7e8",
+    "contracts/campus.json": "16e7233fa5af148c6396f36adddea964aef87a3a019a4203ebe35f95e42344f2",
     "schemas/ledger-line.schema.json": "69bad32f464a1036b2eaf299cbede8c159443a7f23406a96b24b63d12379a132",
     "schemas/results.schema.json": "e4beae70ed38b1bf57c5e4e5c6cd8862332d6508e055bd3182a37450171592d4",
-    "templates/context-files.md": "78d90f59919701350b0b4e3736499e96c501533054b6a2c4aaba71c15a654f9d",
+    "templates/context-files.md": "a636867ce2ced3045b45b1f87b01e84001c632b7f331ea938cb6043d69ed28fe",
     "templates/registration-block-spec.md": "9ae8b800057966142e88aff3da4ef88c1d4dc0cb2f0406e389ed2be01dcfbdf6",
     "templates/work-orders/events.md": "2bb6068f2099078f64ed46117b672f78fa26208b41c6db716fc16be0257285da",
     "templates/work-orders/full.md": "4b968757197c47cd7c8d1b16b4ef9cb41e288fce07d7610a170c1888473146ac",
@@ -19,7 +19,7 @@
     "tools/contract.py": "75869ab0850f4fb9e2dc896843eb901b86384e3632962c021f71dc203d7f5457",
     "tools/doctor_evidence.py": "b327685f392f809872db070e61da210292c8e465538e86b66cfc58d6a2390a79",
     "tools/generate_task_index.py": "aa6c60414640dd6b6ccb9977c4dd9aef9d3c44fe03da06a7167e53a84a326958",
-    "tools/kernel_kit.py": "ee08154d417126011cac961b7cdbe3a06a9536884d1a8a3bb826c8ed77f56004",
+    "tools/kernel_kit.py": "98dccc673ea636102ae543b9ee06844e4b94222180399e91c707763dce9bf0a8",
     "tools/materialize_registration_spec.py": "a550bc22839ac100c28ca61284c61df125ed6cdb36e28b055baefd4b3a24b2e8",
     "tools/mint_run_id.py": "27603f28ef599fb3a1e0fe003e7567a37aa0defd65c7f8aa0abb3d819538dc9c",
     "tools/prune-write.mjs": "077474c45368f8145e5a1553c300e3830f0d03c52b5972daffcb1590c89ade78",
@@ -30,7 +30,7 @@
     "tools/validate_results.py": "1b0ac32495295d9fae08770efeb4d7b1792ad78a7fd7f1a5dc0a56c4d9607d3e",
     "tools/wo.py": "22d3669cb1813c98235b87742311d55c70014a3a994c7c06c56cd5ad7794d31e"
   },
-  "kernel_version": "5.3.8",
+  "kernel_version": "5.3.9",
   "kit": "campus-os-kernel-kit",
   "tiers": {
     "core": [

@@ -58,7 +58,8 @@ class Generated(Copy):
                   "capability_record", "generated_from"):
             self.assertIn(k, c)
         self.assertEqual({r["canonical"] for r in c["context_aliases"]["files"]},
-                         {"identity.md", "icp.md", "brand.md", "voice.md", "goals.md", "offers-summary.md", "connections.md"})
+                         {"identity.md", "icp.md", "brand.md", "voice.md", "goals.md", "offers-summary.md", "connections.md",
+                          "business-rhythm.md"})  # 5.3.9: carried in from a campus that added it by hand
         offers = next(r for r in c["context_aliases"]["files"] if r["canonical"] == "offers-summary.md")
         self.assertEqual((offers["founding_writes"], offers["aliases"][0]), ("offers.md", "offers.md"))   # 5.2.4: summary owns price
         icp = next(r for r in c["context_aliases"]["files"] if r["canonical"] == "icp.md")

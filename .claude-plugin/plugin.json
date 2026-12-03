@@ -1,12 +1,12 @@
 {
   "name": "campus-ai-os",
-  "version": "5.3.8",
+  "version": "5.3.9",
   "description": "Campus AI OS - the complete starter campus. The kernel (chief of staff Dean, founding onboarding, campus doctor, dashboard, wiki memory, self-authoring skill loop) plus 4 scaffolded department managers and a full starter staff of AI employees (morning brief, weekly review, offer and course builders, email sequences, social planner, and more). Also a playbooks runtime that runs multi-step workflows end to end, built-in workforce governance, and optional per-stage model routing.",
   "author": {
     "name": "trainingsites.io",
     "url": "https://trainingsites.io"
   },
-  "homepage": "https://trainingsites.io/os",
+  "homepage": "https://trainingsites.io/",
   "keywords": [
     "campus-ai-os",
     "kernel",
@@ -37,7 +37,7 @@
       "Memory",
       "Automation"
     ],
-    "websiteURL": "https://trainingsites.io/os",
+    "websiteURL": "https://trainingsites.io/",
     "defaultPrompt": [
       "Set up my campus.",
       "Run a campus health check.",

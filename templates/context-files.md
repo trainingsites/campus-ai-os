@@ -40,6 +40,8 @@ fix.*
 | Goals / OKRs | `goals.md` (**what founding actually writes**) | — |
 | Offers | `offers-summary.md` (**owns every price** — one summary, one owner; **canonical wins**) | `offers.md` (**what founding actually writes** — list it first; the long-form offer notes, never the price authority) |
 | Tool/connection map | `connections.md` | `tools.md` (**what founding actually writes** — list it first), `campus-connections.md`, `SYSTEMS.md` (MCP Health table) |
+| Business rhythm (fixed weekly dates, seasons, rest days, holidays, where the week is planned) | `business-rhythm.md` | — |
+| Campus calendar (the marketing calendar: weeks, deadlines, slots, events) | `calendar.json` — **not in `shared/`**: resolve to `{campus_root}/email-desk-team/calendar.json` (the Email Desk team owns the file and writes the weeks; every other team reads it). Absent on a campus without that team: skip, never create | — |
 
 ⚠️ **Do not "tidy" `tools.md`, `business.md`, or `audience.md` out of those
 rows — they are the names `campus-start` actually writes.** Build-gate check 13a

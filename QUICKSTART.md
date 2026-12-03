@@ -6,11 +6,10 @@ real work in about 10 minutes - a founding, not a form. Your installed version i
 
 ## Install (once)
 
-1. Add this plugin. In **Claude Code** (recommended), from an empty folder:
-   `/plugin marketplace add trainingsites/campus-ai-os`, then
-   `/plugin install campus-ai-os@campus-ai-os`. In the **Claude desktop app**, open its
-   plugin settings and upload the downloaded `.plugin` file. In **Codex**, follow
-   `CODEX-INSTALL.md`.
+1. Add this plugin from the zip you downloaded. Leave it zipped. In the **Claude desktop
+   app** (Claude Code is its Code tab, and is the recommended place to work), open the
+   plugin settings and add the zip there; the menu name has moved between app versions, so
+   look for the option to add or upload a plugin. In **Codex**, follow `CODEX-INSTALL.md`.
 2. Create an empty folder for your campus and open it (or connect it) in your session.
 3. Say: **/campus-start**
 
@@ -31,7 +30,8 @@ allow edits and commands for this session so setup runs without stopping.
   non-destructive: it picks up at the first unfinished file and never re-asks
   what you've already done. (Quick-start users run this whenever they're ready.)
 - **/campus-first-win**  -  your team produces its first real deliverable
-  (community prompts, a lesson plan, or a call prep pack  -  your pick).
+  (your pick from a short list; when your edition ships default job cards, the first
+  win is one of those cards).
 - **From then on**  -  just talk to your chief of staff. Setup deepens
   one 60-second question at a time, while real work happens.
 
@@ -50,23 +50,14 @@ allow edits and commands for this session so setup runs without stopping.
   propose new skills (drafts only - you approve every one via
   **/review-candidates**).
 
-## Already running Campus AI OS v2?
-
-Install this plugin over your v2 (that's the intended path), open your
-existing campus folder, and say **/update-workspace**. The upgrade never
-deletes or rewrites anything you or your team wrote  -  your memory, wiki,
-and departments stay exactly as they are. It shows you what will change
-before changing anything, and reminds you to back up first.
-
-Already on v3.0, v3.1, or v3.2? Say **/update-workspace** - the upgrade is
-additive-only, and it can bring your department managers up to current
-conventions with a per-manager preview you approve.
-
 ## Updating a campus you already use
+
+These steps are the same from any earlier version, v2 and v3 included. The upgrade never
+deletes or rewrites anything you or your team wrote.
 
 1. Check that a backup includes your campus folder.
 2. Replace the installed plugin with the new one. Use the same edition your campus was set up
-   with; a different edition belongs in a new empty folder.
+   with.
 3. Open the campus folder you already use and say **update my campus**.
 4. Read the list of changes it shows, then say **go**. It asks which AI apps you use with this
    folder; name the main one.
@@ -79,3 +70,13 @@ up again if you moved to a different app.
 
 Add-on teams you already own keep working; "legacy" entries in the team
 directory adopt the new registration block whenever they next update.
+
+**Moving to another edition.** Install that edition, open your campus folder and say
+**switch my campus to the coach edition** (use the edition's name). It shows every
+department name before and after and waits for you to type SWITCH. No folder or wiki page is
+moved, and **undo the last update** reverses it. An ordinary update never changes your edition.
+
+## Help
+
+Questions, setup help and updates: the TrainingSites community,
+https://trainingsites.io/members/. A security problem: follow `SECURITY.md`.

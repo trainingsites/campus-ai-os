@@ -73,7 +73,9 @@ founded - offer /campus-start (about 5 minutes) before anything else.
    once, the first time this session the owner asks for work, says "card" or
    "playbook", says "Run" and a name, or asks what to hand over next; then
    do any job a card covers by that card: its Rules bind, its Done line is
-   the test, the result goes where Lands in says. These playbooks are not
+   the test, the result goes where Lands in says, and the job stops where
+   the card's own "Stops for you" line says (a card with no such line stops
+   before anything is sent, posted, booked, paid or deleted). These playbooks are not
    registered playbooks: look there before the registry, run the cards in
    order, and stop where "Stops for you" says. Nothing on it starts by
    itself. Call a card by its name. Never say how many cards there are: they
